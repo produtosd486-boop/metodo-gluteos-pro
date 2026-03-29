@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — Método Glúteos Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #E91E8C;
+    --pink-light: #ff5cb8;
+    --pink-pale: #fce4f1;
+    --dark: #1a1a2e;
+    --gray: #6b7280;
+    --white: #ffffff;
+    --bg: #fff8fc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* BG decorativo */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(233,30,140,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -200px; left: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(233,30,140,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 30px 0 10px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--pink);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    background: #f0e6f0;
+    border-radius: 100px;
+    height: 6px;
+    margin: 20px 0;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--pink-light));
+    border-radius: 100px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  }
+  .progress-text {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--gray);
+    margin-bottom: 24px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 36px 32px;
+    box-shadow: 0 4px 40px rgba(233,30,140,0.08), 0 1px 3px rgba(0,0,0,0.04);
+    animation: slideUp 0.4s cubic-bezier(.4,0,.2,1);
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .emoji-big {
+    font-size: 2.8rem;
+    display: block;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .question-num {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--pink);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.35;
+    color: var(--dark);
+    margin-bottom: 28px;
+  }
+
+  /* OPTIONS */
+  .options { display: flex; flex-direction: column; gap: 12px; }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    border: 2px solid #f0e0ef;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--white);
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--dark);
+    width: 100%;
+  }
+
+  .option:hover {
+    border-color: var(--pink);
+    background: var(--pink-pale);
+    transform: translateX(4px);
+  }
+
+  .option.selected {
+    border-color: var(--pink);
+    background: linear-gradient(135deg, #fce4f1, #fff0f9);
+    color: var(--pink);
+  }
+
+  .option-icon {
+    font-size: 1.4rem;
+    min-width: 28px;
+    text-align: center;
+  }
+
+  /* BUTTONS */
+  .btn-next {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--pink), var(--pink-light));
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 20px rgba(233,30,140,0.3);
+    letter-spacing: 0.3px;
+  }
+
+  .btn-next:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(233,30,140,0.4);
+  }
+
+  .btn-next:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* LOADING */
+  .loading-screen {
+    text-align: center;
+    padding: 40px 20px;
+    display: none;
+  }
+
+  .loading-ring {
+    width: 60px; height: 60px;
+    border: 4px solid #f0e0ef;
+    border-top-color: var(--pink);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 24px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+  .loading-sub {
+    font-size: 0.88rem;
+    color: var(--gray);
+  }
+
+  /* RESULT */
+  .result-screen { display: none; }
+
+  .result-badge {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .result-badge .badge-emoji { font-size: 3.5rem; display: block; margin-bottom: 10px; }
+
+  .result-type {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--pink);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .result-subtitle {
+    text-align: center;
+    color: var(--gray);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+  }
+
+  .result-box {
+    background: linear-gradient(135deg, #fce4f1, #fff0f9);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(233,30,140,0.15);
+  }
+
+  .result-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--pink);
+    margin-bottom: 10px;
+  }
+
+  .result-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .result-box ul li {
+    font-size: 0.9rem;
+    color: var(--dark);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .result-box ul li::before {
+    content: '✓';
+    color: var(--pink);
+    font-weight: 700;
+    min-width: 16px;
+  }
+
+  .offer-box {
+    background: var(--dark);
+    border-radius: 20px;
+    padding: 28px 24px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .offer-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--pink-light);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .offer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: white;
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+
+  .price-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .price-old {
+    font-size: 1rem;
+    color: #666;
+    text-decoration: line-through;
+  }
+
+  .price-new {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--pink-light);
+  }
+
+  .price-period {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: -4px;
+  }
+
+  .offer-features {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+    text-align: left;
+  }
+
+  .offer-features span {
+    font-size: 0.88rem;
+    color: #ccc;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .offer-features span::before {
+    content: '🍑';
+    font-size: 0.9rem;
+  }
+
+  .btn-cta {
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--pink), var(--pink-light));
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 6px 24px rgba(233,30,140,0.4);
+    letter-spacing: 0.3px;
+  }
+
+  .btn-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 36px rgba(233,30,140,0.5);
+  }
+
+  .guarantee {
+    text-align: center;
+    font-size: 0.78rem;
+    color: #aaa;
+    margin-top: 12px;
+  }
+
+  .trust-badges {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .trust-badge {
+    font-size: 0.75rem;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* INTRO */
+  .intro-screen { display: block; }
+  .quiz-screen { display: none; }
+
+  .intro-tag {
+    display: inline-block;
+    background: var(--pink-pale);
+    color: var(--pink);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+
+  .intro-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--dark);
+    margin-bottom: 12px;
+  }
+
+  .intro-title span { color: var(--pink); }
+
+  .intro-sub {
+    font-size: 0.95rem;
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .intro-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .intro-bullets li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.92rem;
+    color: var(--dark);
+    font-weight: 500;
+  }
+
+  .intro-bullets li span.icon {
+    font-size: 1.1rem;
+    min-width: 24px;
+  }
+
+  .timer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--gray);
+    margin-top: 10px;
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 28px 20px; }
+    .question-text { font-size: 1.3rem; }
+    .intro-title { font-size: 1.6rem; }
+    .price-new { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="logo">🍑 Método Glúteos Pro</div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro-screen" id="introScreen">
+    <div class="card">
+      <span class="emoji-big">✨</span>
+      <div style="text-align:center">
+        <div class="intro-tag">Quiz Personalizado</div>
+      </div>
+      <div class="intro-title" style="text-align:center">
+        Descubre tu plan <span>perfecto</span> para transformar tu cuerpo
+      </div>
+      <p class="intro-sub" style="text-align:center">
+        Responde 6 preguntas rápidas y te crearemos un plan completamente personalizado para desarrollar glúteos firmes y definir tu cuerpo.
+      </p>
+      <ul class="intro-bullets">
+        <li><span class="icon">⏱️</span> Solo 2 minutos</li>
+        <li><span class="icon">🎯</span> Plan 100% personalizado</li>
+        <li><span class="icon">🏆</span> Más de 5.000 mujeres transformadas</li>
+        <li><span class="icon">💪</span> Funciona para todas las edades</li>
+      </ul>
+      <button class="btn-next" onclick="startQuiz()">¡Empezar mi quiz gratis! →</button>
+      <p class="timer">⚡ Respuesta instantánea</p>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-screen" id="quizScreen">
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar" style="width:0%"></div>
+    </div>
+    <div class="progress-text" id="progressText">Pregunta 1 de 6</div>
+    <div class="card" id="questionCard">
+      <!-- dinámico -->
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div class="card loading-screen" id="loadingScreen">
+    <div class="loading-ring"></div>
+    <div class="loading-text">Analizando tus respuestas...</div>
+    <div class="loading-sub">Creando tu plan personalizado 🍑</div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-screen" id="resultScreen">
+    <div class="card">
+      <div class="result-badge">
+        <span class="badge-emoji" id="resultEmoji">🔥</span>
+      </div>
+      <div class="result-type" id="resultType">Tu perfil</div>
+      <div class="result-subtitle" id="resultSubtitle"></div>
+
+      <div class="result-box">
+        <h3>Tu plan personalizado incluye:</h3>
+        <ul id="resultFeatures"></ul>
+      </div>
+
+      <div class="offer-box">
+        <div class="offer-label">✦ Oferta especial para ti ✦</div>
+        <div class="offer-title">Método Glúteos Pro<br>— Plan Completo 12 Semanas</div>
+        <div class="price-row">
+          <div>
+            <div class="price-old">€49,99</div>
+          </div>
+          <div>
+            <div class="price-new">€19,99</div>
+            <div class="price-period">pago único</div>
+          </div>
+        </div>
+        <div class="offer-features">
+          <span>Programa completo 12 semanas</span>
+          <span>Entrenamientos en casa y gimnasio</span>
+          <span>Guía de nutrición incluida</span>
+          <span>Tabla de seguimiento de progreso</span>
+          <span>Bónus: suplementación y recetas</span>
+        </div>
+        <button class="btn-cta" onclick="goToCheckout()">
+          🍑 ¡Quiero mi plan ahora! — €19,99
+        </button>
+      </div>
+
+      <p class="guarantee">🔒 Garantía de 7 días — Si no ves resultados, te devolvemos el dinero</p>
+
+      <div class="trust-badges">
+        <div class="trust-badge">🔐 Pago seguro</div>
+        <div class="trust-badge">📱 Acceso inmediato</div>
+        <div class="trust-badge">⭐ 4.9/5 estrellas</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    emoji: "💃",
+    num: "Pregunta 1 de 6",
+    text: "¿Cuál es tu objetivo principal?",
+    options: [
+      { icon: "🍑", text: "Glúteos más grandes y redondos" },
+      { icon: "🔥", text: "Perder grasa y definir mi cuerpo" },
+      { icon: "💪", text: "Tonificar y ganar fuerza general" },
+      { icon: "✨", text: "Todo lo anterior — transformación completa" }
+    ]
+  },
+  {
+    emoji: "📏",
+    num: "Pregunta 2 de 6",
+    text: "¿Cómo describirías tu cuerpo actual?",
+    options: [
+      { icon: "🌸", text: "Delgada — quiero ganar volumen y curvas" },
+      { icon: "🌿", text: "Normal — quiero tonificar y definir" },
+      { icon: "🌊", text: "Curvilínea — quiero marcar y reafirmar" },
+      { icon: "🦋", text: "Varía mucho — tengo dificultad para mantenerme" }
+    ]
+  },
+  {
+    emoji: "🏠",
+    num: "Pregunta 3 de 6",
+    text: "¿Dónde prefieres entrenar?",
+    options: [
+      { icon: "🏠", text: "En casa — sin equipamiento" },
+      { icon: "🏋️", text: "En el gimnasio — con máquinas y pesas" },
+      { icon: "🔄", text: "Ambos — quiero flexibilidad" },
+      { icon: "🌳", text: "Al aire libre o donde sea" }
+    ]
+  },
+  {
+    emoji: "⏰",
+    num: "Pregunta 4 de 6",
+    text: "¿Cuánto tiempo puedes dedicar al entrenamiento?",
+    options: [
+      { icon: "⚡", text: "20-30 minutos — sesiones cortas e intensas" },
+      { icon: "🎯", text: "30-45 minutos — entrenamientos medios" },
+      { icon: "💪", text: "45-60 minutos — sesiones completas" },
+      { icon: "🔥", text: "Más de 60 minutos — máxima dedicación" }
+    ]
+  },
+  {
+    emoji: "📅",
+    num: "Pregunta 5 de 6",
+    text: "¿Cuántos días a la semana puedes entrenar?",
+    options: [
+      { icon: "2️⃣", text: "2 días — tengo poco tiempo" },
+      { icon: "3️⃣", text: "3 días — ritmo moderado" },
+      { icon: "4️⃣", text: "4 días — soy bastante constante" },
+      { icon: "5️⃣", text: "5 o más días — muy comprometida" }
+    ]
+  },
+  {
+    emoji: "🌟",
+    num: "Pregunta 6 de 6",
+    text: "¿Cuál es tu mayor obstáculo para lograr tus metas?",
+    options: [
+      { icon: "😴", text: "Falta de motivación y constancia" },
+      { icon: "❓", text: "No sé qué ejercicios hacer exactamente" },
+      { icon: "🍕", text: "Mi alimentación no acompaña el entrenamiento" },
+      { icon: "⏳", text: "No tengo suficiente tiempo" }
+    ]
+  }
+];
+
+let current = 0;
+let answers = [];
+let selected = null;
+
+function startQuiz() {
+  document.getElementById('introScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  selected = null;
+  const q = questions[current];
+  const pct = ((current) / questions.length) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = q.num;
+
+  const card = document.getElementById('questionCard');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'slideUp 0.4s cubic-bezier(.4,0,.2,1)';
+
+  card.innerHTML = `
+    <span class="emoji-big">${q.emoji}</span>
+    <div class="question-num">${q.num}</div>
+    <div class="question-text">${q.text}</div>
+    <div class="options">
+      ${q.options.map((o, i) => `
+        <button class="option" onclick="selectOption(${i})" id="opt${i}">
+          <span class="option-icon">${o.icon}</span>
+          <span>${o.text}</span>
+        </button>
+      `).join('')}
+    </div>
+    <button class="btn-next" id="btnNext" onclick="nextQuestion()" disabled>
+      ${current < questions.length - 1 ? 'Siguiente →' : 'Ver mi resultado 🍑'}
+    </button>
+  `;
+}
+
+function selectOption(i) {
+  selected = i;
+  document.querySelectorAll('.option').forEach((el, idx) => {
+    el.classList.toggle('selected', idx === i);
+  });
+  document.getElementById('btnNext').disabled = false;
+}
+
+function nextQuestion() {
+  answers.push(selected);
+  current++;
+  if (current < questions.length) {
+    renderQuestion();
+  } else {
+    showLoading();
+  }
+}
+
+function showLoading() {
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('loadingScreen').style.display = 'block';
+  setTimeout(showResult, 2800);
+}
+
+function showResult() {
+  document.getElementById('loadingScreen').style.display = 'none';
+  document.getElementById('resultScreen').style.display = 'block';
+
+  // Lógica de resultado baseada nas respostas
+  const goal = answers[0];
+  const body = answers[1];
+
+  let emoji, type, subtitle, features;
+
+  if (goal === 0 || (goal === 3 && body === 0)) {
+    emoji = "🍑";
+    type = "Perfil: Constructora de Curvas";
+    subtitle = "Tu cuerpo tiene todo el potencial para desarrollar glúteos increíbles. Solo necesitas el plan correcto.";
+    features = [
+      "Ejercicios específicos de activación y crecimiento de glúteo",
+      "Progresión de cargas para máximo desarrollo muscular",
+      "Nutrición enfocada en ganar músculo sin grasa",
+      "Técnicas avanzadas: Hip Thrust, sentadilla búlgara y más",
+      "Seguimiento semanal de medidas de cadera y glúteo"
+    ];
+  } else if (goal === 1 || body === 3) {
+    emoji = "🔥";
+    type = "Perfil: Transformación Total";
+    subtitle = "Tu objetivo es perder grasa y definir tu silueta. Este plan está diseñado exactamente para ti.";
+    features = [
+      "Combinación de entrenamiento de fuerza + cardio inteligente",
+      "Plan de nutrición para quemar grasa y preservar músculo",
+      "Ejercicios que trabajan todo el cuerpo con énfasis en glúteos",
+      "Semanas de alta intensidad para acelerar la pérdida de grasa",
+      "Control de medidas y porcentaje de grasa corporal"
+    ];
+  } else if (goal === 2) {
+    emoji = "💪";
+    type = "Perfil: Atleta en Proceso";
+    subtitle = "Quieres fuerza, tono y definición. Tu plan combinará fuerza funcional con trabajo específico de glúteos.";
+    features = [
+      "Entrenamiento de fuerza progresivo para todo el cuerpo",
+      "Activación y aislamiento de glúteo en cada sesión",
+      "Plan de nutrición para rendimiento y definición muscular",
+      "Ejercicios compuestos de alta eficiencia",
+      "Medición de fuerza y progreso semana a semana"
+    ];
+  } else {
+    emoji = "✨";
+    type = "Perfil: Transformación Completa";
+    subtitle = "Quieres cambiar todo — glúteos, cuerpo, energía y confianza. Este es el programa más completo para ti.";
+    features = [
+      "Plan completo: glúteos + cuerpo completo en 12 semanas",
+      "Opciones para casa y gimnasio — máxima flexibilidad",
+      "Guía de nutrición paso a paso incluida",
+      "Técnicas avanzadas de las 3 fases progresivas",
+      "Comunidad de apoyo y seguimiento de progreso completo"
+    ];
+  }
+
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultType').textContent = type;
+  document.getElementById('resultSubtitle').textContent = subtitle;
+  document.getElementById('resultFeatures').innerHTML = features.map(f => `<li>${f}</li>`).join('');
+}
+
+function goToCheckout() {
+  window.location.href = 'https://pay.hotmart.com/T105134245Y';
+}
+</script>
+</body>
+</html>
